@@ -1,0 +1,27 @@
+{
+  "mart_rows": {
+    "mart_penjualan_bulanan": 20,
+    "mart_kategori_bulanan": 1241,
+    "mart_wilayah": 27,
+    "mart_wilayah_kategori": 1387,
+    "mart_produk": 32081,
+    "mart_rfm": 93104,
+    "mart_kohort": 400,
+    "mart_sla_wilayah": 27,
+    "mart_delay_review": 6,
+    "mart_seller": 2945,
+    "mart_metode_bayar": 4,
+    "mart_cicilan": 5,
+    "mart_status": 8,
+    "mart_ringkasan": 1
+  },
+  "revenue_sales": 13181027.13,
+  "revenue_monthly": 13181027.13,
+  "revenue_category": 13181027.13,
+  "revenue_region": 13181027.13,
+  "rfm_customers": 93104,
+  "repeat_customers": 2789,
+  "cohort_zero_retention_all_100": true,
+  "seller_flagged": 233,
+  "payment_value": 15375875.44
+}

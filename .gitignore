@@ -1,0 +1,25 @@
+# Virtualenv dan cache Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+*.log
+
+# OS / Office lock files
+.DS_Store
+~$*
+
+# Rahasia: jangan pernah commit kredensial login
+.streamlit/secrets.toml
+
+# Berkas sementara SQLite (WAL/journal)
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Tidak diperlukan saat runtime dashboard / terlalu besar untuk repo.
+# CATATAN: data/warehouse_deploy.db SENGAJA tidak diabaikan — file ini
+# dibutuhkan aplikasi di Streamlit Community Cloud.
+datasets/
+data/warehouse.db

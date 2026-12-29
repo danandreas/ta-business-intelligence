@@ -1,0 +1,53 @@
+{
+  "source_counts": {
+    "orders": 99441,
+    "items": 112650,
+    "payments": 103886,
+    "reviews": 99224,
+    "customers": 99441,
+    "products": 32951,
+    "sellers": 3095,
+    "translation": 71,
+    "geo": 1000163
+  },
+  "warehouse_counts": {
+    "dim_waktu": 1096,
+    "dim_status": 8,
+    "dim_pelanggan": 96096,
+    "dim_produk": 32951,
+    "dim_seller": 3095,
+    "dim_lokasi": 19177,
+    "dim_pembayaran": 9,
+    "fact_penjualan": 112650,
+    "fact_pesanan": 99441,
+    "fact_pembayaran": 103886,
+    "fact_ulasan": 99224,
+    "target_penjualan": 854
+  },
+  "orphans": {
+    "fact_penjualan.pelanggan_key->dim_pelanggan": 0,
+    "fact_penjualan.produk_key->dim_produk": 0,
+    "fact_penjualan.seller_key->dim_seller": 0,
+    "fact_penjualan.waktu_key->dim_waktu": 0,
+    "fact_pesanan.pelanggan_key->dim_pelanggan": 0,
+    "fact_pembayaran.pembayaran_key->dim_pembayaran": 0,
+    "fact_ulasan.order_id->fact_pesanan": 0
+  },
+  "revenue_delivered_all": 13221498.11,
+  "revenue_delivered_period": 13181027.13,
+  "date_range_dim_waktu": {
+    "min_tanggal": "2016-01-01 00:00:00",
+    "max_tanggal": "2018-12-31 00:00:00"
+  },
+  "nulls": {
+    "orders_delivered_date": 2965,
+    "products_category": 610,
+    "payments_missing_orders": 1,
+    "items_missing_orders": 775
+  },
+  "duplicates": {
+    "review_id_rows": 814,
+    "review_composite_rows": 0,
+    "orders": 0
+  }
+}
