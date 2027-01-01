@@ -3,7 +3,8 @@
 Dashboard BI untuk analisis kinerja penjualan dan retensi pelanggan
 (Brazilian E-Commerce Public Dataset by Olist).
 
-Panduan lengkap lokal + deploy: **`PANDUAN_MENJALANKAN_DAN_DEPLOY.md`**.
+Panduan lengkap lokal + deploy: `PANDUAN_MENJALANKAN_DAN_DEPLOY.md`
+(berkas lokal, tidak di-commit).
 
 ## Quick Start
 
@@ -37,7 +38,7 @@ app/            Streamlit: login, filter, 4 halaman
 analysis/       Script grafik Tahap 4
 etl/            Pipeline ETL + pembentuk mart
 data/           warehouse.db, mart CSV, target, laporan validasi
-docs/           Dokumen Tahap 1–6 + 13 gambar analisis; laporan: docs/06_laporan_akhir.md
+docs/           Dokumen Tahap 1–6 + 13 gambar analisis (lokal, tidak di-commit)
 datasets/       Sumber CSV Olist
 ```
 
@@ -60,8 +61,8 @@ untuk 2017–2018.
 
 ## Screenshot (manual)
 
-Screenshot dashboard **diambil manual oleh pengguna**. Simpan di
-`docs/screenshots/` dengan nama:
+Screenshot dashboard **diambil manual oleh pengguna**. Folder `docs/` bersifat
+lokal (tidak di-commit). Simpan di `docs/screenshots/` dengan nama:
 
 - `01_login.png`
 - `02_ringkasan_eksekutif.png`

@@ -275,6 +275,61 @@ def installment_chart(df: pd.DataFrame) -> go.Figure:
     return base(fig, 330)
 
 
+def sla_chart(df: pd.DataFrame, min_pesanan: int = 100,
+              top: int = 15) -> go.Figure:
+    if df.empty:
+        return go.Figure()
+    d = df[df.pesanan >= min_pesanan].sort_values("on_time").head(top)
+    if d.empty:
+        return go.Figure()
+    d = d.iloc[::-1]
+    colors = [ORANGE if v < 90 else BLUE for v in d.on_time]
+    fig = go.Figure(go.Bar(
+        x=d.on_time, y=d.negara_bagian, orientation="h",
+        marker_color=colors, marker_line_width=0,
+        text=[f"{pct(v)} · {idn(h, 1)} hari"
+              for v, h in zip(d.on_time, d.late_days)],
+        textposition="outside", textfont=dict(size=9, color=INK),
+        cliponaxis=False,
+        customdata=np.stack([d.pesanan, d.skor, d.pct_terlambat], axis=-1),
+        hovertemplate="%{y}<br>On-time: %{x:.1f}%"
+                      "<br>Pesanan: %{customdata[0]:,.0f}"
+                      "<br>Ulasan: %{customdata[1]:.2f}"
+                      "<br>% terlambat: %{customdata[2]:.1f}%<extra></extra>",
+    ))
+    fig.add_vline(x=95, line=dict(color=INK, width=1, dash="dot"))
+    fig.update_xaxes(ticksuffix="%", range=[0, max(105, d.on_time.max() * 1.08)])
+    hbar_style(fig)
+    return base(fig, 470)
+
+
+def new_returning_chart(nr: pd.DataFrame) -> go.Figure:
+    if nr.empty:
+        return go.Figure()
+    y = ["Pesanan", "Pendapatan"]
+    fig = go.Figure()
+    for flag, name, color in [(False, "Pelanggan baru", BLUE),
+                              (True, "Berulang", ORANGE)]:
+        if flag not in nr.index:
+            continue
+        row = nr.loc[flag]
+        fig.add_trace(go.Bar(
+            x=[row.porsi_pesanan, row.porsi_pendapatan], y=y,
+            orientation="h", name=name, marker_color=color,
+            marker_line_width=0,
+            text=[pct(row.porsi_pesanan), pct(row.porsi_pendapatan)],
+            textposition="auto", textfont=dict(size=9.5),
+            customdata=[row.aov, row.aov],
+            hovertemplate="%{y}<br>Pangsa: %{x:.1f}%"
+                          "<br>AOV: R$%{customdata:,.0f}<extra></extra>",
+        ))
+    fig.update_layout(barmode="stack")
+    fig.update_yaxes(categoryorder="array", categoryarray=y[::-1])
+    fig.update_xaxes(ticksuffix="%", range=[0, 100])
+    hbar_style(fig)
+    return base(fig, 260)
+
+
 def target_bullet(df: pd.DataFrame) -> go.Figure:
     if df.empty:
         return go.Figure()

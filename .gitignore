@@ -18,6 +18,15 @@ __pycache__/
 *.db-wal
 *.db-shm
 
+# ---------------------------------------------------------------------------
+# Hanya untuk pengembangan — tidak ikut repo deploy.
+# Berkas tetap ada di komputer; hanya tidak di-commit/di-push.
+# Runtime Streamlit tidak membutuhkannya (cukup app/ + warehouse_deploy.db).
+# ---------------------------------------------------------------------------
+docs/
+case.docx
+PANDUAN_MENJALANKAN_DAN_DEPLOY.md
+
 # Tidak diperlukan saat runtime dashboard / terlalu besar untuk repo.
 # CATATAN: data/warehouse_deploy.db SENGAJA tidak diabaikan — file ini
 # dibutuhkan aplikasi di Streamlit Community Cloud.

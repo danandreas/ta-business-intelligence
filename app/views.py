@@ -432,6 +432,7 @@ def page_customers(ctx: dict) -> None:
                          f"{pct(ret.porsi_pendapatan)} pendapatan")
         else:
             _chart_title("Pelanggan baru vs berulang")
+        st.plotly_chart(charts.new_returning_chart(nr), width="stretch")
         d = nr.reset_index()
         d["Kelompok"] = d.returning.map({False: "Baru", True: "Berulang"})
         d["Pesanan"] = d.pesanan.map(lambda v: idn(v, 0))
@@ -586,6 +587,7 @@ def page_operations(ctx: dict) -> None:
             n_below = int((sla[sla.pesanan >= 100].on_time < 90).sum())
             _chart_title(f"{worst_sla.negara_bagian} on-time "
                          f"{pct(worst_sla.on_time)} — {n_below} wilayah di bawah 90%")
+            st.plotly_chart(charts.sla_chart(sla), width="stretch")
             d["Wilayah"] = d.negara_bagian
             d["Pesanan"] = d.pesanan.map(lambda v: idn(v, 0))
             d["On-time"] = d.on_time.map(pct)
@@ -596,5 +598,6 @@ def page_operations(ctx: dict) -> None:
                             "Ulasan", "% terlambat"]],
                          width="stretch", hide_index=True)
             _chart_note("Tinjau mitra logistik dan estimasi tiba di wilayah ini; "
-                        "samakan ekspektasi pelanggan lewat estimasi yang lebih "
-                        "realistis.")
+                        "garis putus-putus = target on-time 95%, hanya wilayah "
+                        "dengan ≥100 pesanan. Samakan ekspektasi pelanggan lewat "
+                        "estimasi yang lebih realistis.")
