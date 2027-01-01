@@ -74,7 +74,7 @@ if st.sidebar.button("Keluar", width="stretch"):
 
 try:
     mtime = dt.datetime.fromtimestamp(dat.DB.stat().st_mtime)
-    st.sidebar.caption(f"Data diperbarui: {mtime:%d %b %Y %H:%M}")
+    st.sidebar.caption(f"Database deploy diperbarui: {mtime:%d %b %Y %H:%M}")
 except FileNotFoundError:
     st.sidebar.caption("File warehouse belum tersedia.")
 

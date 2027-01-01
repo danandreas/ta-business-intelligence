@@ -58,17 +58,3 @@ Kredensial login tidak di-commit; salin `.streamlit/secrets.toml.example` menjad
 
 Filter global: periode, wilayah, kategori. Default periode 2018; geser slider
 untuk 2017–2018.
-
-## Screenshot (manual)
-
-Screenshot dashboard **diambil manual oleh pengguna**. Folder `docs/` bersifat
-lokal (tidak di-commit). Simpan di `docs/screenshots/` dengan nama:
-
-- `01_login.png`
-- `02_ringkasan_eksekutif.png`
-- `03_penjualan.png`
-- `04_pelanggan.png`
-- `05_operasional.png`
-
-Gunakan full-page screenshot (Chrome DevTools → Capture full size screenshot)
-pada lebar ≥1440 px. Detail ada di `docs/05_dashboard_dan_rekomendasi.md`.
